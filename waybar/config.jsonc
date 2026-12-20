@@ -7,14 +7,14 @@
     "spacing": 8, // Gaps between modules (4px)
     // Choose the order of the modules
     "modules-left": [
-	"custom/power"
+	"custom/power",
+	"battery"
     ],
     "modules-center": [
 	"hyprland/workspaces"
     ],
     "modules-right": [
-        "network",
-        "battery"
+        "network"
     ],
  //    Modules configuration
 	"hyprland/workspaces": {
