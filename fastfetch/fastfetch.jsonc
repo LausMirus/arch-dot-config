@@ -4,6 +4,11 @@
             "type": "auto",
             //"source": "~/.config/wallpapers/katana.jpg",
 	    "width": 10,
+	    "color": {
+		    "1": "#ff0000",
+		    "2": "#ff0000",
+		    "3": "#ff0000"
+	    },
 	    //"height": ,
 	    "padding": {
 	    	"top": 2,
@@ -22,7 +27,7 @@
 			"               "
 	    ],
 	    "color": {
-                "keys": "cyan",
+                "keys": "#ff0000",
                 "title": "red"
             },
             "key": {
