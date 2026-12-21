@@ -24,7 +24,7 @@ Rectangle {
     Image {
         id: wallpaper
         anchors.fill: parent
-        source: Qt.resolvedUrl("katana.jpg")
+        source: Qt.resolvedUrl("arch_logo_wallpaper.png")
         fillMode: Image.PreserveAspectCrop
         asynchronous: false
     }
