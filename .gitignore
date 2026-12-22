@@ -1,0 +1,11 @@
+#browser
+firefox/
+
+#other
+xfce4/
+pulse/
+btop/
+dconf
+
+#nvim
+nvim/init.vim
