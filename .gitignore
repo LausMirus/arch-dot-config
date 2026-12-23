@@ -6,7 +6,6 @@ xfce4/
 pulse/
 btop/
 dconf
-vscodium
-
+VSCodium
 #nvim
 nvim/init.vim
