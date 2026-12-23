@@ -7,5 +7,5 @@
 </h3>
 
 <p align="center">
-    <img src="./image/sddm-theme.png">
+    <img src="./images/sddm-theme.png">
 </p>
