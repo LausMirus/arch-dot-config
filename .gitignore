@@ -1,5 +1,13 @@
 #browser
 firefox/
+BraveSoftware
+mozilla
+
+#system
+systemd
+Thunar
+yay
+xfce4
 
 #other
 xfce4/
@@ -7,5 +15,6 @@ pulse/
 btop/
 dconf
 VSCodium
+
 #nvim
 nvim/init.vim
