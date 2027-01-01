@@ -1,0 +1,15 @@
+(defwidget hover-test []
+	
+	(eventbox
+		:class "hover-window"
+	(box
+		:orientation "vertical"
+		(label :text "hover me !!")))
+)
+(defwindow show-hover
+	:monitor 0
+	:geometry (geometry
+		:width "300px"
+		:height "200px"
+		:anchor "center")
+		(hover-test))
