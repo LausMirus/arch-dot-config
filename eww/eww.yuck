@@ -15,7 +15,7 @@
 	(box
 		:class "main-bar"
 		:orientation "horizontal"
-		:space-evenly true
+	;;	:space-evenly false
 		(left-module)
 		(center-module)
 		(right-module)
@@ -26,10 +26,11 @@
 (defwidget left-module []
 	(box
 		:orientation "horizontal"
-		:spacing 10
-
-		(label :text "[]")
-		(label :text "Arch Linux")
+		:spacing 30
+		:space-evenly false
+		(cpu)
+		(audio)
+		(label :text "[Arch Linux]")
 	)
 )
 
@@ -39,8 +40,8 @@
 	(box
 		:orientation "horizontal"
 		:spacing 2
-		(for id in workspaces
-			(workspace-button :id id))	
+		;;(for id in workspaces
+		;;	(workspace-button :id id))	
 	)
 )
 
@@ -49,10 +50,10 @@
 	(box
 		:orientation "horizontal"
 		:spacing 10
-		(label :text "wifi")
-		(label :text "audio")
-		(label :text "bluetooth")
-		(label :text "battery")
+		(clock)
+		(network)
+		(label :text "bt")
+	;;	(label :text "battery")
 	)
 )
 
@@ -73,12 +74,78 @@
 	(main-bar)
 )
 
+;;----------------------------clock module---------------------------------------
 
-(defpoll test
- :interval "1s"
- "bash -c 'echo hello'")
+(defwidget clock []
+	(box
+		:orientation "horizontal"
+ 		:spacing 8
+		(label :text {formattime(EWW_TIME,"%H:%M:%S")})
+		;;(label :text "${current_date}")
+	)
+)
 
- (defwindow poll-test
- 	:monitor 0
-	(label :text test)
+(defpoll current_date
+	:interval "60s"
+	`date "+%A, %d %B %Y"`)
+
+(defwidget date-test []
+	(label :text "${current_date}")
+)
+		;;(label :text {formattime(EWW_TIME, "%d-%m-%Y")}))
+
+;;-----------------------------------cpu module------------------------------------
+
+(defpoll cpu_usage
+	:interval "2s"
+	`top -bn1 | grep "Cpu(s)" | awk '{print 100 - $8}'`)
+
+(defwidget cpu []
+	(box
+		:orientation "horizontal"
+		:spacing 0
+		(image
+			:path "/home/lausmirus/.config/eww/assets/cpu_chip.png"
+			:image-width 20
+			:image-height 20
+		)
+
+		(label :text "${cpu_usage}%")
+	)
+)
+
+;;-------------------------------audio module--------------------------------------
+
+(defpoll volume
+	:interval "1s"
+	`wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2 * 100)}'`
+)
+
+(defwidget audio []
+	(box
+		:orientation "horizontal"
+		:spacing 2
+		(image
+			:path "/home/lausmirus/.config/eww/assets/volume.png"
+			:image-width 20
+			:image-height 20)
+
+		(eventbox		
+		:onclick "pavucontrol &"
+		(label :text "${volume}"))		
+	)
+)
+
+;;-------------------------------wifi module---------------------------------------
+
+(defpoll wifi_status
+	:interval "10s"
+	`nmcli -t -f ACTIVE,SSID dev wifi | grep '^yes:' | cut -d: -f2`
+)
+
+(defwidget network []
+	(eventbox
+		:onclick "nm-connection-editor &"
+		(label :text "${wifi_status}")
+	)
 )
