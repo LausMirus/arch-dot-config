@@ -1,15 +1,84 @@
-(defwidget hover-test []
-	
-	(eventbox
-		:class "hover-window"
+(defpoll workspaces
+	:interval "1s"
+	"hyprctl -j workspaces | jq -c '[.[].id | tostring]'")
+
+(defpoll active_workspace
+	:interval "1s"
+	"echo 2"
+	)
+(defwidget workspace-button [id]
+	(button
+		:class {active_workspace == id ? "workspace active" : "workspace"}			
+		:onclick "hyprctl dispatch 'hl.dsp.focus({ workspace = \"${id}\" })'"
+		"${id}"))
+(defwidget main-bar []
 	(box
-		:orientation "vertical"
-		(label :text "hover me !!")))
+		:class "main-bar"
+		:orientation "horizontal"
+		:space-evenly true
+		(left-module)
+		(center-module)
+		(right-module)
+	)
 )
-(defwindow show-hover
+
+
+(defwidget left-module []
+	(box
+		:orientation "horizontal"
+		:spacing 10
+
+		(label :text "[]")
+		(label :text "Arch Linux")
+	)
+)
+
+
+
+(defwidget center-module []
+	(box
+		:orientation "horizontal"
+		:spacing 2
+		(for id in workspaces
+			(workspace-button :id id))	
+	)
+)
+
+
+(defwidget right-module []
+	(box
+		:orientation "horizontal"
+		:spacing 10
+		(label :text "wifi")
+		(label :text "audio")
+		(label :text "bluetooth")
+		(label :text "battery")
+	)
+)
+
+
+
+
+(defwindow bar 
 	:monitor 0
-	:geometry (geometry
-		:width "300px"
-		:height "200px"
-		:anchor "center")
-		(hover-test))
+	:geometry (geometry 
+		:x "0%"
+		:y "10px"
+		:width "98%"
+		:height "20px"
+		:anchor "top center"
+		)
+	:stacking "fg"
+	:exclusive true
+	(main-bar)
+)
+
+
+(defpoll test
+ :interval "1s"
+ "bash -c 'echo hello'")
+
+ (defwindow poll-test
+ 	:monitor 0
+	(label :text test)
+)

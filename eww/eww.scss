@@ -1,1 +1,12 @@
- 
+.main-bar{
+    background-color: #ffffff;
+}
+
+.workspace{
+  background-color: #ff0000;
+  color:#000000;
+}
+
+.workspace.active{
+  background-color: #ff0000;
+  color: #000000;}

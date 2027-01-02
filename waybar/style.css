@@ -40,7 +40,8 @@ button {
 #workspaces {
     margin: 0px;
     padding: 0px 0px;
-    background-color: #000000;
+    background-color: #1A0D08;
+    border: 2px solid #71411E;
     color: #ffffff;
     border-radius: 20px;
 }
